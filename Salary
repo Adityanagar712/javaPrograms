@@ -1,0 +1,31 @@
+import java.util.Scanner;
+
+public class EmployeeIncrement {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Input: monthly salary
+        System.out.print("Enter the monthly salary of the employee: ");
+        double monthlySalary = sc.nextDouble();
+
+        // Calculate annual salary
+        double annualSalary = monthlySalary * 12;
+
+        double increment = 0;
+
+        // Increment strategy
+        if (monthlySalary < 100000) {
+            increment = 0.15 * annualSalary;  // 15%
+        } else if (monthlySalary >= 100000 && monthlySalary <= 200000) {
+            increment = 0.10 * annualSalary;  // 10%
+        } else { 
+            increment = 0.05 * annualSalary;  // 5%
+        }
+
+        // Output
+        System.out.println("\nAnnual Salary: Rs. " + annualSalary);
+        System.out.println("Increment Amount: Rs. " + increment);
+
+        sc.close();
+    }
+}
